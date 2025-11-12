@@ -14,7 +14,7 @@ export default function Header() {
         />
         <h1 className="text-light-blue text-[30px] font-bold">ChronoJS</h1>
       </div>
-      <Button disabled>Log in</Button>
+      <Button isLoading={true}>Log in</Button>
     </header>
   );
 }

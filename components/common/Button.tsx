@@ -10,6 +10,10 @@ const button = cva(
         login:
           "bg-light-black hover:bg-light-blue h-[40px] w-[150px] rounded-full text-[15px] text-white",
       },
+      loading: {
+        true: "pointer-events-none",
+        false: "",
+      },
     },
     defaultVariants: {
       variant: "primary",
@@ -21,14 +25,23 @@ export function Button({
   children,
   variant,
   disabled,
+  isLoading,
 }: {
   children: React.ReactNode;
   variant?: "primary" | "login";
   disabled?: boolean;
+  isLoading?: boolean;
 }) {
   return (
-    <button className={button({ variant })} disabled={disabled}>
-      {children}
+    <button
+      className={button({ variant, loading: isLoading })}
+      disabled={disabled}
+    >
+      {isLoading ? (
+        <div className="border-light-blue h-5 w-5 animate-spin rounded-full border-2 border-t-transparent"></div>
+      ) : (
+        children
+      )}
     </button>
   );
 }
