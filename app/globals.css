@@ -9,8 +9,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-light-gray: #e2e5ee;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial,
-    sans-serif;
+  --color-light-blue: #4a628a;
+  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
 }
