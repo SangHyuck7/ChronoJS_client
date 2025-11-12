@@ -1,14 +1,14 @@
 import { cva } from "class-variance-authority";
 
 const button = cva(
-  "flex items-center justify-center font-bold transition cursor-pointer",
+  "flex cursor-pointer items-center justify-center font-bold transition",
   {
     variants: {
       variant: {
         primary:
-          "w-[100px] h-[40px] text-[13px] bg-sky-blue border-light-blue border-[1.5px] rounded-lg hover:bg-light-blue hover:text-white disabled:bg-sky-blue-disabled disabled:border-light-blue-disabled disabled:text-[#97a1a9] disabled:cursor-not-allowed",
+          "bg-sky-blue border-light-blue hover:bg-light-blue disabled:bg-sky-blue-disabled disabled:border-light-blue-disabled h-[40px] w-[100px] rounded-lg border-[1.5px] text-[13px] hover:text-white disabled:cursor-not-allowed disabled:text-[#97a1a9]",
         login:
-          "w-[150px] h-[40px] bg-light-black rounded-full text-[15px] text-white hover:bg-light-blue",
+          "bg-light-black hover:bg-light-blue h-[40px] w-[150px] rounded-full text-[15px] text-white",
       },
     },
     defaultVariants: {
