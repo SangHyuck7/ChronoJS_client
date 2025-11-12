@@ -10,10 +10,16 @@
   --color-foreground: var(--foreground);
   --color-light-gray: #e2e5ee;
   --color-light-blue: #4a628a;
-  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", monospace;
+  --color-sky-blue: #7ab2d3;
+  --color-light-blue-disabled: #c9d0dc;
+  --color-sky-blue-disabled: #d7e8f2;
+  --color-light-black: #232932;
+  --font-sans:
+    var(--font-noto-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
 }
 
 body {
@@ -68,8 +74,4 @@ button,
 input,
 select,
 textarea {
-  background: transparent;
-  border: 0;
-  font: inherit;
-  color: inherit;
 }
