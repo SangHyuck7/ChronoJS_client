@@ -86,7 +86,12 @@ export default function Carousel({
               type="button"
               onClick={handlePrev}
               aria-label="Previous"
-              className="relative mr-10 ml-1.5 h-10 w-10 cursor-pointer focus:outline-none"
+              disabled={currentPage === 0}
+              className={`relative mr-10 ml-1.5 h-10 w-10 focus:outline-none ${
+                currentPage === 0
+                  ? "cursor-not-allowed opacity-40"
+                  : "cursor-pointer hover:shadow"
+              }`}
             >
               <Image
                 src="/arrow-left.png"
@@ -113,7 +118,12 @@ export default function Carousel({
               type="button"
               onClick={handleNext}
               aria-label="Next"
-              className="relative mr-1.5 ml-10 h-10 w-10 cursor-pointer focus:outline-none"
+              disabled={currentPage === totalDots - 1}
+              className={`relative mr-1.5 ml-10 h-10 w-10 focus:outline-none ${
+                currentPage === totalDots - 1
+                  ? "cursor-not-allowed opacity-40"
+                  : "cursor-pointer hover:shadow"
+              }`}
             >
               <Image
                 src="/arrow-right.png"
