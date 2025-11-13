@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 
 import type { CarouselProps } from "./types";
 
@@ -11,15 +12,22 @@ export default function Carousel({
   title,
 }: CarouselProps) {
   const [currentPage, setCurrentPage] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
 
   const totalDots = Math.max(1, images.length - firstGroupCount + 1);
 
   const handleNext = () => {
-    setCurrentPage((prev) => (prev < totalDots - 1 ? prev + 1 : prev));
+    if (currentPage < totalDots - 1) {
+      setDirection("next");
+      setCurrentPage((prev) => prev + 1);
+    }
   };
 
   const handlePrev = () => {
-    setCurrentPage((prev) => (prev > 0 ? prev - 1 : prev));
+    if (currentPage > 0) {
+      setDirection("prev");
+      setCurrentPage((prev) => prev - 1);
+    }
   };
 
   const getVisibleImages = () => {
@@ -37,29 +45,40 @@ export default function Carousel({
     <div className="w-full">
       <div className="mx-auto w-max">
         <h1 className="text-[30px] font-bold">{title}</h1>
-        <div className="mt-2.5 flex items-center justify-center">
-          {visibleImages.map((src, idx) => (
-            <div key={src} className="flex items-center">
-              <div className="border-light-blue relative h-80 w-70 overflow-hidden rounded-lg border-[1.5px] bg-white">
-                <Image
-                  src={`/${src}`}
-                  alt={`carousel-${idx}`}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              {idx !== visibleImages.length - 1 && (
-                <div className="relative mx-5 h-16 w-16">
-                  <Image
-                    src="/direction-arrow.png"
-                    alt="arrow"
-                    fill
-                    className="object-contain"
-                  />
+        <div className="mt-2.5 flex items-center justify-center overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentPage}
+              initial={{ x: direction === "next" ? 300 : -300, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: direction === "next" ? -300 : 300, opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeInOut" }}
+              className="flex items-center"
+            >
+              {visibleImages.map((src, idx) => (
+                <div key={src} className="flex items-center">
+                  <div className="border-light-blue relative h-80 w-70 overflow-hidden rounded-lg border-[1.5px] bg-white">
+                    <Image
+                      src={`/${src}`}
+                      alt={`carousel-${idx}`}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  {idx !== visibleImages.length - 1 && (
+                    <div className="relative mx-5 h-16 w-16">
+                      <Image
+                        src="/direction-arrow.png"
+                        alt="arrow"
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
         <div className="mt-6 flex items-center justify-center">
           <div className="border-light-blue flex h-12.5 items-center justify-center rounded-full border-[1.5px] bg-white">
