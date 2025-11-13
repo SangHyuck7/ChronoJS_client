@@ -10,7 +10,7 @@ export default function Header() {
           alt="logo"
           width={63}
           height={40}
-          className="mr-[10px]"
+          className="mr-2.5"
         />
         <h1 className="text-light-blue text-[30px] font-bold">ChronoJS</h1>
       </div>
