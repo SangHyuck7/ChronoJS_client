@@ -8,7 +8,7 @@ export default function Home() {
       ready: false,
       image: "asynchronous-bg.png",
       title: "asynchronous",
-      status: "In Progress",
+      status: "Completed",
       chapterCount: 3,
       startCount: 212,
       lessonId: 1,
@@ -60,11 +60,20 @@ export default function Home() {
           ]}
         />
       </div>
-      <div className="w-full px-[10%] pt-5">
+      <div className="w-full px-[10%] pt-20">
+        <SlideCarousel items={slideCarouselData} title="ChronoJS List" />
+      </div>
+      <div className="w-full px-[10%] pt-20">
         <SlideCarousel
-          items={slideCarouselData}
-          title="ChronoJS List"
-        ></SlideCarousel>
+          title="In Progress List"
+          emptyMessage="Nothing in progress"
+        />
+      </div>
+      <div className="w-full px-[10%] pt-20">
+        <SlideCarousel
+          title="Complete List"
+          emptyMessage="Nothing completed yet"
+        />
       </div>
     </main>
   );

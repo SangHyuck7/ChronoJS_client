@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
+import IntroCard from "./IntroCard";
 import type { slideCarouselProps } from "./types";
 
 export default function SlideCarousel({
@@ -156,7 +157,9 @@ export default function SlideCarousel({
               >
                 {items.map((item) => (
                   <div key={item.lessonId} className="inline-block">
-                    <div className="border-light-blue hover:border-sky-blue relative h-80 w-65 overflow-hidden rounded-lg border-[1.5px] bg-white"></div>
+                    <div className="border-light-blue hover:border-sky-blue relative h-78 w-65 overflow-hidden rounded-2xl border-[1.5px] bg-white">
+                      <IntroCard {...item} />
+                    </div>
                   </div>
                 ))}
               </div>
