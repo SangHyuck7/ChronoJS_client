@@ -4,13 +4,13 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-import type { CarouselProps } from "./types";
+import type { carouselProps } from "./types";
 
 export default function Carousel({
   firstGroupCount,
   images,
   title,
-}: CarouselProps) {
+}: carouselProps) {
   const [currentPage, setCurrentPage] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
 
@@ -30,16 +30,11 @@ export default function Carousel({
     }
   };
 
-  const getVisibleImages = () => {
+  const visibleImages = useMemo(() => {
     const maxStart = Math.max(0, images.length - firstGroupCount);
     const start = Math.min(Math.max(0, currentPage), maxStart);
     return images.slice(start, start + firstGroupCount);
-  };
-
-  const visibleImages = useMemo(
-    () => getVisibleImages(),
-    [currentPage, images, firstGroupCount],
-  );
+  }, [currentPage, images, firstGroupCount]);
 
   return (
     <div className="w-full">
@@ -55,7 +50,7 @@ export default function Carousel({
               transition={{ duration: 0.2, ease: "easeInOut" }}
               className="flex items-center"
             >
-              {visibleImages.map((src, idx) => (
+              {visibleImages.map((src: string, idx: number) => (
                 <div key={src} className="flex items-center">
                   <div className="border-light-blue relative h-80 w-70 overflow-hidden rounded-lg border-[1.5px] bg-white">
                     <Image
@@ -87,7 +82,7 @@ export default function Carousel({
               onClick={handlePrev}
               aria-label="Previous"
               disabled={currentPage === 0}
-              className={`relative mr-10 ml-1.5 h-10 w-10 focus:outline-none ${
+              className={`relative mr-10 ml-1.5 h-10 w-10 hover:shadow-none focus:outline-none ${
                 currentPage === 0
                   ? "cursor-not-allowed opacity-40"
                   : "cursor-pointer hover:shadow"
@@ -119,7 +114,7 @@ export default function Carousel({
               onClick={handleNext}
               aria-label="Next"
               disabled={currentPage === totalDots - 1}
-              className={`relative mr-1.5 ml-10 h-10 w-10 focus:outline-none ${
+              className={`relative mr-1.5 ml-10 h-10 w-10 hover:shadow-none focus:outline-none ${
                 currentPage === totalDots - 1
                   ? "cursor-not-allowed opacity-40"
                   : "cursor-pointer hover:shadow"

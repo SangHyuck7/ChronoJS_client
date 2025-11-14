@@ -1,5 +1,51 @@
 import Carousel from "@/components/common/Carousel";
+import SlideCarousel from "@/components/common/SlideCarousel";
+import type { carouselItem } from "@/components/common/types";
+
 export default function Home() {
+  const slideCarouselData: carouselItem[] = [
+    {
+      ready: false,
+      image: "asynchronous-bg.png",
+      title: "asynchronous",
+      status: "In Progress",
+      chapterCount: 3,
+      startCount: 212,
+      lessonId: 1,
+    },
+    {
+      ready: true,
+      lessonId: 2,
+    },
+    {
+      ready: true,
+      lessonId: 3,
+    },
+    {
+      ready: true,
+      lessonId: 4,
+    },
+    {
+      ready: true,
+      lessonId: 5,
+    },
+    {
+      ready: true,
+      lessonId: 6,
+    },
+    {
+      ready: true,
+      lessonId: 7,
+    },
+    {
+      ready: true,
+      lessonId: 8,
+    },
+    {
+      ready: true,
+      lessonId: 9,
+    },
+  ];
   return (
     <main className="bg-gray min-h-[calc(100vh-80px)]">
       <div className="w-full px-[10%] pt-5">
@@ -13,6 +59,12 @@ export default function Home() {
             "logo.png",
           ]}
         />
+      </div>
+      <div className="w-full px-[10%] pt-5">
+        <SlideCarousel
+          items={slideCarouselData}
+          title="ChronoJS List"
+        ></SlideCarousel>
       </div>
     </main>
   );
