@@ -1,5 +1,7 @@
 import { cva } from "class-variance-authority";
 
+import type { ButtonProps } from "./types";
+
 const button = cva(
   "flex cursor-pointer items-center justify-center font-bold transition",
   {
@@ -26,16 +28,13 @@ export function Button({
   variant,
   disabled,
   isLoading,
-}: {
-  children: React.ReactNode;
-  variant?: "primary" | "login";
-  disabled?: boolean;
-  isLoading?: boolean;
-}) {
+  onClick,
+}: ButtonProps) {
   return (
     <button
       className={button({ variant, loading: isLoading })}
       disabled={disabled}
+      onClick={onClick}
     >
       {isLoading ? (
         <div className="border-light-blue h-5 w-5 animate-spin rounded-full border-2 border-t-transparent"></div>
