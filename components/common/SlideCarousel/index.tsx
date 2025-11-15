@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
-import IntroCard from "./IntroCard";
+import IntroCard from "../IntroCard";
 import type { slideCarouselProps } from "./types";
 
 export default function SlideCarousel({

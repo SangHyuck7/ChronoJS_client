@@ -1,6 +1,6 @@
 import Carousel from "@/components/common/Carousel";
 import SlideCarousel from "@/components/common/SlideCarousel";
-import type { carouselItem } from "@/components/common/types";
+import type { carouselItem } from "@/components/common/SlideCarousel/types";
 
 export default function Home() {
   const slideCarouselData: carouselItem[] = [
