@@ -8,15 +8,22 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-gray: #f4f5f9;
+  --color-light-gray: #e2e5ee;
+  --color-light-gray2: #c8cddb;
+  --color-light-gray3: #d8dae6;
+  --color-light-blue: #4a628a;
+  --color-sky-blue: #7ab2d3;
+  --color-light-green: #b9e5e8;
+  --color-light-blue-disabled: #c9d0dc;
+  --color-sky-blue-disabled: #d7e8f2;
+  --color-light-black: #232932;
+  --font-sans:
+    var(--font-noto-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
 }
 
 body {
@@ -28,24 +35,47 @@ body {
 /* Stronger reset (optional but recommended) */
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
-html, body, h1, h2, h3, h4, h5, h6, p,
-ul, ol, li, figure, figcaption, blockquote, dl, dd {
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+dd {
   margin: 0;
   padding: 0;
 }
 
-ul, ol { list-style: none; }
+ul,
+ol {
+  list-style: none;
+}
 
-img, picture, video, canvas, svg {
+img,
+picture,
+video,
+canvas,
+svg {
   display: block;
   max-width: 100%;
 }
 
-button, input, select, textarea {
-  background: transparent;
-  border: 0;
-  font: inherit;
-  color: inherit;
+button,
+input,
+select,
+textarea {
 }

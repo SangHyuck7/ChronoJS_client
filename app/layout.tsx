@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Noto_Sans_KR } from "next/font/google";
+import Header from "@/components/layout/header";
+
+const notoSans = Noto_Sans_KR({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-noto-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "ChronoJS",
@@ -14,7 +23,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body className="antialiased">{children}</body>
+      <body className={`${notoSans.variable} antialiased`}>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }
